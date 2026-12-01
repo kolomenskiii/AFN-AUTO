@@ -13,13 +13,13 @@
   // the recipient and approves the legal documents. Never simulate delivery.
   dialog.innerHTML = `
     <div class="request-panel">
-      <button class="request-close" type="button" aria-label="Закрыть окно"><span aria-hidden="true">×</span></button>
+      <button class="request-close" type="button" aria-label="Закрыть окно" autofocus><span aria-hidden="true">×</span></button>
       <h2 id="request-title"></h2>
       <p class="request-description" id="request-description"></p>
       <form class="booking-form" id="request-form">
         <p class="field-hint">Имя и телефон — обязательные поля.</p>
         <div class="form-fields">
-          <label>Имя <span class="visually-hidden">(обязательно)</span><input name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться" required maxlength="80" autofocus></label>
+          <label>Имя <span class="visually-hidden">(обязательно)</span><input name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться" required maxlength="80"></label>
           <label>Номер телефона <span class="visually-hidden">(обязательно)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required maxlength="24"></label>
         </div>
         <fieldset class="request-car">
@@ -41,6 +41,15 @@
   });
   document.body.append(dialog);
   const form = dialog.querySelector('form');
+  const closeButton = dialog.querySelector('.request-close');
+  const viewport = window.visualViewport;
+  const updateViewport = () => {
+    if (!viewport || !dialog.open) return;
+    dialog.style.setProperty('--viewport-top', `${viewport.offsetTop}px`);
+    dialog.style.setProperty('--viewport-height', `${viewport.height}px`);
+  };
+  viewport?.addEventListener('resize', updateViewport);
+  viewport?.addEventListener('scroll', updateViewport);
   const name = form.elements.namedItem('name');
   const phone = form.elements.namedItem('phone');
   const car = dialog.querySelector('fieldset');
@@ -70,7 +79,8 @@
       dialog.querySelector('#request-description').textContent = modes[mode][1];
       dialog.showModal();
       document.body.classList.add('request-open');
-      name.focus();
+      updateViewport();
+      closeButton.focus({ preventScroll: true });
     });
   });
   name.addEventListener('input', () => {
@@ -82,7 +92,7 @@
     phone.setCustomValidity(valid ? '' : 'Укажите номер телефона: от 10 до 15 цифр.');
   });
   form.addEventListener('submit', event => event.preventDefault());
-  dialog.querySelector('.request-close').addEventListener('click', () => dialog.close());
+  closeButton.addEventListener('click', () => dialog.close());
   // Require both down and up on the backdrop so a drag from an input cannot close it.
   let backdropDown = false;
   dialog.addEventListener('pointerdown', event => { backdropDown = event.target === dialog; });

@@ -209,7 +209,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid #80a8ff;outline-off
   .header-actions{margin-left:auto;gap:0}.header-actions .header-phone{display:none}
   .header-callback{font-size:13px;padding:0 14px;min-height:42px}
   .request-panel{padding:28px 20px}.request-dialog .form-fields{grid-template-columns:1fr;gap:20px}
-  .request-dialog{width:calc(100% - 24px);max-height:calc(100dvh - 24px)}
+  .request-dialog{position:fixed;inset:auto 12px auto;top:calc(var(--viewport-top, 0px) + 12px);margin:0;width:calc(100% - 24px);max-height:calc(var(--viewport-height, 100dvh) - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}
   .request-dialog .booking-form .button{width:100%}.request-panel h2{padding-right:32px}
   .footer-legal{flex-direction:column;gap:14px}.legal-main{padding:112px 0 56px}
   .booking-actions,.booking-actions .button{width:100%}
