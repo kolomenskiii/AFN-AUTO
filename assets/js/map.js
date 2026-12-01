@@ -73,7 +73,7 @@ function createMarker() {
   route.href = getRouteUrl();
   route.target = '_blank';
   route.rel = 'noopener noreferrer';
-  route.textContent = 'Построить маршрут ↗';
+  route.textContent = 'Построить маршрут';
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'map-popup-close';

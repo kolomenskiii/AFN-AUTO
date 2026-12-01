@@ -81,6 +81,15 @@ body.gallery-open{overflow:hidden}
   .gallery-prev,.gallery-next{grid-column:1;grid-row:2}
   .gallery-prev{justify-self:center;transform:translateX(-34px)}.gallery-next{justify-self:center;transform:translateX(34px)}
 }
+.process-section{background:var(--surface)}
+.parts-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(40px,6vw,88px)}
+.parts-copy .section-heading{margin-bottom:20px}
+.parts-benefit{max-width:560px;margin:0 0 30px;color:var(--muted);font-size:16px;line-height:1.7}
+.parts-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;height:480px;min-width:0}
+.parts-photos img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:4px}
+.parts-photos img:first-child{grid-column:1 / 3}
+@media(max-width:850px){.parts-layout{grid-template-columns:1fr;gap:36px}.parts-photos{height:400px}}
+@media(max-width:700px){.parts-photos{height:clamp(260px,85vw,400px);gap:10px}.parts-benefit{font-size:15px}.parts-copy .button{max-width:100%;text-align:center}}
 .process-grid li{border-top:1px solid #3a485b;padding-top:28px}
 .step-number{display:block;color:#5285ff;font-family:Anton,Arial,sans-serif;font-size:40px;margin-bottom:28px}
 .contacts-section{background:var(--surface)}
@@ -230,4 +239,15 @@ input:focus-visible,textarea:focus-visible{outline:2px solid #80a8ff;outline-off
   .hero h1{overflow-wrap:anywhere}
   .booking-form input:not([type="checkbox"]),.booking-form textarea{font-size:16px}
   .map-shell{height:clamp(320px,65svh,440px)}
+}
+
+/* Mobile: reserve a separate image area above the hero copy. */
+.route-icon{width:18px;height:18px;flex:none}
+@media (max-width:700px){
+  .hero:not(.brand-hero) .hero-inner{padding-top:440px}
+  .hero:not(.brand-hero) .hero-image:after{background:linear-gradient(180deg,rgba(7,11,15,.06) 0,rgba(7,11,15,.08) 300px,#070b0f 440px)}
+  .request-description,.request-dialog .booking-form>.field-hint:first-child{display:none}
+  .request-panel h2{margin-bottom:24px}
+  .gallery-close{width:44px;height:44px;border:0;background:transparent;font-size:26px}
+  .gallery-close span{display:grid;place-items:center;width:32px;height:32px;border:1px solid #536074;border-radius:50%;background:#121c2c;line-height:1}
 }
