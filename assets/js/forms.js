@@ -25,12 +25,12 @@
         <fieldset class="request-car">
           <legend class="visually-hidden">Автомобиль и описание проблемы — необязательно</legend>
           <div class="form-fields">
-            <label>Марка <span class="field-optional">необязательно</span><input name="make" type="text" placeholder="Например, BMW" maxlength="60"></label>
-            <label>Модель <span class="field-optional">необязательно</span><input name="model" type="text" placeholder="Например, 3 серия" maxlength="80"></label>
+            <label>Марка <span class="field-optional">необязательно</span><input name="make" type="text" placeholder="Например, Audi" maxlength="60"></label>
+            <label>Модель <span class="field-optional">необязательно</span><input name="model" type="text" placeholder="Например, A4" maxlength="80"></label>
           </div>
           <label>Описание проблемы <span class="field-optional">необязательно</span><textarea name="problem" placeholder="Что нужно проверить или отремонтировать" rows="3" maxlength="2000"></textarea></label>
         </fieldset>
-        <label class="consent-field"><input name="consent" type="checkbox" required><span>Даю <a data-legal="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span></label>
+        <label class="consent-field"><input name="consent" type="checkbox" required checked><span>Даю <a data-legal="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span></label>
         <p class="field-hint">Информация об обработке данных — в <a data-legal="privacy.html" target="_blank" rel="noopener">политике</a>.</p>
         <p class="form-status" id="request-status" role="status">Онлайн-заявки пока не принимаются. Для записи позвоните: <a href="tel:+79100897755">+7 (910) 089-77-55</a>. Данные формы не отправляются.</p>
         <button class="button" type="submit" disabled>Отправить заявку</button>

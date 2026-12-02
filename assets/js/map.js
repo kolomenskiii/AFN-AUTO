@@ -91,7 +91,10 @@ function createMarker() {
   // Keep marker/card interactions from dragging or double-click-zooming the map.
   ['pointerdown', 'dblclick'].forEach(type => root.addEventListener(type, event => event.stopPropagation()));
   popup.append(title, address, hours, route, close);
-  root.append(pin, popup);
+  const entrance = document.createElement('span');
+  entrance.className = 'map-entrance';
+  entrance.textContent = '← Заезд';
+  root.append(pin, popup, entrance);
   return root;
 }
 
